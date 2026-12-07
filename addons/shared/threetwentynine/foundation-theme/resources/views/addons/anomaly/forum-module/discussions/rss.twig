@@ -1,0 +1,17 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>{{ config('app.name') }}</title>
+        <description>{{ config('app.description') }}</description>
+        <link>{{ url('/') }}</link>
+        <atom:link href="{{ url_current() }}" rel="self" type="application/rss+xml"/>
+        {% for discussion in discussions %}
+            <item>
+                <title>{{ discussion.title }} {{ discussion.isAnswered() ? '[' ~ trans('anomaly.module.forum::message.answered') ~']' }}</title>
+                <description>{{ discussion.content|str_purify|striptags|str_truncate(1000) }}</description>
+                <pubDate>{{ discussion.created_at.format('r') }}</pubDate>
+                <link>{{ discussion.route('view') }}</link>
+                <guid isPermaLink="true">{{ discussion.route('view') }}</guid>
+            </item>
+        {% endfor %}
+    </channel>
+</rss>

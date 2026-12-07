@@ -1,0 +1,20 @@
+{% htmlcompress %}
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+<head>
+    {% include "theme::partials/metadata" %}
+</head>
+
+<body class="home">
+    {% include "theme::partials/nav" %}
+    {% include "theme::partials/messages" %}
+
+    <div id="page-content" class="wrapper">
+        {% block content %}{% endblock %}
+
+        {% include "theme::partials/footer" %}
+        {% include "theme::partials/scripts" %}
+    </div>
+</body>
+</html>
+{% endhtmlcompress %}

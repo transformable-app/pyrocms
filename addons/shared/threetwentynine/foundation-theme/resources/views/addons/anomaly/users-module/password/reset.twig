@@ -1,0 +1,23 @@
+{% extends layout('users') %}
+
+{% block content %}
+    <div  class="page-content">
+        <div class="grid-container">
+            <div class="grid-x grid-padding-x">
+            <div class="cell large-12">
+                <br>
+                <h2>Change Password</h2>
+                <div class="grid-container">
+                    <div class="grid-x grid-padding-x">
+                        <div class="cell large-6">
+                            {{ form('reset_password') }}
+
+                            <br><br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+{% endblock %}

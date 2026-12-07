@@ -1,0 +1,15 @@
+{% extends layout('forum') %}
+
+{% block content %}
+    <div class="page-content forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="cell medium-12">
+                <h2>Flag Post</h2>
+                {{ form('forms::forum.flags')
+                .subject(discussion)
+                .redirect(discussion.route('view'))
+                .get()|raw }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

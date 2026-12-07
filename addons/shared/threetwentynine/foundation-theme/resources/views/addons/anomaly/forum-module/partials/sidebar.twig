@@ -1,0 +1,19 @@
+<br>
+{% if user().id and user().hasPermission('anomaly.module.forum::discussions.write') %}
+    <a href="{{ url_route('anomaly.module.forum::discussions.create') }}" class="btn btn-block btn-primary">New Discussion</a>
+    <br>
+{% else %}
+    {% if not user().id %}
+        <a href="{{ url_route('anomaly.module.users::login') }}?redirect={{ request_path() }}" class="btn btn-block btn-info">Login</a>
+        <a href="{{ url_route('anomaly.module.users::register') }}?redirect={{ request_path() }}" class="btn btn-block btn-success">Register</a>
+        <br>
+    {% endif %}
+{% endif %}
+
+<h5>Forum Discussions</h5>
+
+{% include "anomaly.module.forum::partials/channels" with {"channels": entries('forum', 'channels').get()} %}
+
+{% if request_segment(1) == 'forum' and request_segment(2) != '' %}
+    <a href="/forum" class="btn btn-block btn-primary">Back to Forum</a>
+{% endif %}

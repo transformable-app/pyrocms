@@ -12,5 +12,5 @@ return [
     */
 
     'admin'    => env('ADMIN_THEME', 'pyrocms.theme.accelerant'),
-    'standard' => env('STANDARD_THEME', 'pyrocms.theme.starter')
+    'standard' => env('STANDARD_THEME', 'threetwentynine.theme.foundation')
 ];

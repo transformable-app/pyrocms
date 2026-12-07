@@ -1,0 +1,14 @@
+<div class="featured-content answer">
+    <div class="float-right">
+        <a href="{{ user(discussion.answer.created_by).route('view') }}">
+            {{ discussion.answer.created_by.gravatar({'d': 'mm'}).class('media-object img-circle').width(64)|raw }}
+        </a>
+    </div>
+
+    <h3><i class="fa fa-star"></i> Answer</h3>
+
+    <h4 class="media-heading">{{ user(discussion.answer.created_by).username }}
+        - {{ carbon(discussion.answer.created_at).diffForHumans() }}</h4>
+    {{ discussion.answer.content|markdown|str_purify|mentions_linkify|str_linkify|raw }}
+    <div class="clearfix"></div>
+</div>

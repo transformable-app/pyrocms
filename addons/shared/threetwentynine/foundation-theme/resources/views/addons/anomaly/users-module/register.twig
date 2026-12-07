@@ -1,0 +1,60 @@
+{% extends layout('users') %}
+
+{% block content %}
+    <div class="page-content">
+        <div class="grid-container">
+            <div class="grid-x grid-padding-x">
+                <div class="cell large-6">
+                    <div class="grid-container">
+                        <div class="grid-x grid-padding-x">
+                            <div class="cell large-12">
+                                <br>
+
+                                <div class="captioned-large-image">
+                                    {% if variable('membership','image').image() %}
+                                        <img src="{{ variable('membership','image').image().url() }}" alt="Register Image">
+                                    {% endif %}
+                                    <h2>{{ variable('membership','title') }}</h2>
+                                </div>
+
+                                {{ variable('membership','featured_content').render|raw }}
+
+                                <h2>Already have a Login?</h2>
+                                <a href="{{ url_route('anomaly.module.users::login') }}" class="button">Login</a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cell large-6">
+                    <div class="grid-container">
+                        <div class="grid-x grid-padding-x">
+                            <div class="cell large-12">
+                                <br>
+                                <h2>{{ variable('membership','register_title') }}</h2>
+
+                                {{ variable('membership','join_content').render|raw }}
+
+                                <p>{{ variable('membership','message') }}</p>
+
+                                {% set registerForm = form('register').redirect(request_get('redirect', '/')).get() %}
+
+                                {{ registerForm.open|raw }}
+
+                                {% for field in registerForm.fields %}
+                                    {{ field|raw }}
+                                {% endfor %}
+
+                                <br>
+
+                                <button type="submit" class="button">Join Now</button>
+
+                                {{ registerForm.close|raw }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

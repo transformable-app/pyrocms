@@ -1,0 +1,35 @@
+{% extends layout('posts') %}
+
+{% block content %}
+
+	<div class="subpage-header">
+		<div class="grid-container">
+			<div class="grid-x grid-padding-x">
+				<div class="cell">
+					<h1>News</h1>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="grid-container subpage-content news-wrapper">
+        <div class="grid-x grid-padding-x header">
+            <div class="large-8 cell">
+                {% set posts = entries('posts').recent().paginate() %}
+
+                {% include "anomaly.module.posts::posts/partials/posts" with {"posts": posts} %}
+
+                {{ posts.links|raw }}
+            </div>
+            <div class="large-4 cell sidebar">
+                <h3 class="no-top-margin">News Categories</h3>
+                <ul>
+                    {% set cats = entries('posts','categories').get() %}
+                    {% for c in cats %}
+                        <li><a href="{{ c.route('view') }}">{{ c.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

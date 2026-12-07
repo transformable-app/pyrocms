@@ -1,0 +1,26 @@
+{% extends layout('forum') %}
+
+{% block content %}
+    {% include "anomaly.module.forum::partials/header" %}
+
+    <div class="page-content forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="cell medium-12">
+                <div class="grid-x grid-padding-x">
+                    <div class="cell medium-9">
+
+                        <h2>{{ channel.name }}</h2>
+                        <p>{{ channel.description }}</p>
+
+                        {% include "anomaly.module.forum::partials/discussions" with {"discussions": entries('forum', 'discussions').whereChannelId(channel.id).orderBy('pinned', 'DESC').orderBy('created_at', 'DESC').get()} %}
+
+                    </div>
+                    <div class="cell medium-3">
+                        {% include "anomaly.module.forum::partials/sidebar" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

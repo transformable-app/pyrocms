@@ -1,0 +1,67 @@
+<header>
+    <div class="grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="medium-5 small-12 cell">
+                <a href="/" class="brand">
+                    {{ variable('header','title') ?: config('app.name') }}
+                    <span>{{ variable('header','slogan') }}</span>
+                </a>
+
+                <div class="button-wrapper" data-responsive-toggle="nav-menu" data-hide-for="medium">
+                    <button class="menu-icon" type="button" data-toggle="nav-menu" aria-controls="nav-menu" aria-label="Toggle navigation"></button>
+                </div>
+            </div>
+
+            <div class="medium-7 small-12 cell">
+
+                <div class="top-bar" id="nav-menu">
+                    <ul class="vertical medium-horizontal dropdown menu" data-responsive-menu="accordion medium-dropdown">
+                        {% for link in links('main').get() %}
+                            {% if link.parent_id is empty %}
+                                <li>
+                                    <a href="{{ link.url }}" target="{{link.target}}" {% if link.current %}class="active"{% endif %}>
+                                        {{ link.title }}
+                                    </a>
+                                    {% if link.children|length > 0 %}
+                                        <ul class="menu">
+                                            {% for clink in link.children %}
+                                                <li>
+                                                    <a href="{{ clink.url }}" target="{{clink.target}}" {% if clink.current %}class="active"{% endif %}>
+                                                        {{ clink.title }}
+                                                    </a>
+                                                    {% if clink.children|length > 0 %}
+                                                        <ul class="menu">
+                                                            {% for cl in clink.children %}
+                                                                <li>
+                                                                    <a href="{{ cl.url }}" target="{{cl.target}}" {% if cl.current %}class="active"{% endif %}>
+                                                                        {{ cl.title }}
+                                                                    </a>
+                                                                    {% if cl.children|length > 0 %}
+                                                                        <ul class="menu">
+                                                                            {% for l in cl.children %}
+                                                                                <li>
+                                                                                    <a href="{{ l.url }}" target="{{l.target}}" {% if l.current %}class="active"{% endif %}>
+                                                                                        {{ l.title }}
+                                                                                    </a>
+                                                                                </li>
+                                                                            {% endfor %}
+                                                                        </ul>
+                                                                    {% endif %}
+                                                                </li>
+                                                            {% endfor %}
+                                                        </ul>
+                                                    {% endif %}
+                                                </li>
+                                            {% endfor%}
+                                        </ul>
+                                    {% endif %}
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</header>

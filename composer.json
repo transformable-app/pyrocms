@@ -21,7 +21,9 @@
         }
     ],
     "require": {
-        "anomaly/streams-platform": "^1.10.1",
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
+        "anomaly/streams-platform": "1.10.3",
         "anomaly/default_authenticator-extension": "~2.2.0",
         "anomaly/throttle_security_check-extension": "~2.1.0",
         "anomaly/private_storage_adapter-extension": "~1.2.0",
@@ -77,7 +79,7 @@
         "anomaly/robots-extension": "~2.1.0",
         "anomaly/html_block-extension": "~1.0.0",
         "anomaly/wysiwyg_block-extension": "~1.0.0",
-        "laravel/passport": "^13.4",
+        "laravel/passport": "^13.7.6",
         "lcobucci/jwt": "^5",
         "pyrocms/starter-theme": "~1.0.0",
         "pyrocms/accelerant-theme": "~1.2.0"
@@ -86,12 +88,19 @@
         "filp/whoops": "~2.0",
         "fakerphp/faker": "^1.9.1",
         "mockery/mockery": "^1.6",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^11.5.50",
         "symfony/css-selector": "^7.0",
         "symfony/dom-crawler": "^6.2",
         "anomaly/installer-module": "~2.4.0"
     },
     "repositories": [
+        {
+            "type": "path",
+            "url": "packages/streams-platform",
+            "options": {
+                "symlink": true
+            }
+        },
         {
             "type": "composer",
             "url": "https://packages.pyrocms.com"
@@ -103,6 +112,7 @@
     ],
     "autoload": {
         "files": [
+            "app/Support/twig_legacy_aliases.php",
             "app/Support/helpers.php"
         ],
         "classmap": [
@@ -138,6 +148,9 @@
         "optimize-autoloader": true,
         "allow-plugins": {
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.3.0"
         }
     },
     "scripts": {

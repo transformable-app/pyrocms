@@ -1,0 +1,33 @@
+{% extends layout('users') %}
+{% block content %}
+    <div class="page-content content-wrap grid-container" >
+        <div class="grid-x grid-padding-x">
+            <div class="cell medium-9">
+
+                {% if user() %}
+
+                <h2>Profile for</h2>
+
+                <h3>{{ user.username }}</h3>
+
+                <p>Joined {{ user.created_at.diffForHumans() }}</p>
+
+                {% else %}
+
+                <h2>A Members Only Page</h2>
+
+                {% endif %}
+
+            </div>
+
+            <div class="cell medium-3 sidebar">
+
+                {% if addon('anomaly.module.forum').isEnabled() %}
+                    {% include "threetwentynine.theme.foundation::addons/anomaly/forum-module/partials/sidebar" %}
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

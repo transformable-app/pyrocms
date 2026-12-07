@@ -15,6 +15,12 @@ mkdir -p \
     /var/www/html/storage/streams \
     /var/www/html/storage/views/twig
 
-chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/storage
+# Existing addon volumes can hide themes added by a newer image.
+if [ -d /usr/local/share/pyrocms/foundation-theme ] && [ ! -e /var/www/html/addons/shared/threetwentynine/foundation-theme ]; then
+    mkdir -p /var/www/html/addons/shared/threetwentynine
+    cp -R /usr/local/share/pyrocms/foundation-theme /var/www/html/addons/shared/threetwentynine/foundation-theme
+fi
+
+chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/public/app /var/www/html/storage
 
 exec "$@"

@@ -9,77 +9,11 @@ $targets = [
 ];
 
 $replacements = [
-    '$this->dispatch(' => '$this->dispatchSync(',
     'dispatch_now(' => 'dispatch_sync(',
+    // PHP 8.4: avoid "optional parameter before required parameter" deprecation.
     'public function __construct(UrlGenerator $url = null, Factory $view)' => 'public function __construct(?UrlGenerator $url, Factory $view)',
     'public function __construct(HtmlBuilder $html, UrlGenerator $url, Factory $view, $csrfToken, Request $request = null)' => 'public function __construct(HtmlBuilder $html, UrlGenerator $url, Factory $view, $csrfToken, ?Request $request = null)',
 ];
-
-$migrateCommandPath = $root . '/vendor/anomaly/streams-platform/src/Database/Migration/Console/MigrateCommand.php';
-$migrateCommandContents = <<<'PHP'
-<?php namespace Anomaly\Streams\Platform\Database\Migration\Console;
-
-use Anomaly\Streams\Platform\Database\Migration\Console\Command\ConfigureMigrator;
-use Anomaly\Streams\Platform\Database\Migration\Console\Command\MigrateAllAddons;
-use Anomaly\Streams\Platform\Database\Migration\Console\Command\MigrateStreams;
-use Anomaly\Streams\Platform\Database\Migration\Migrator;
-use Illuminate\Foundation\Bus\DispatchesJobs;
-use Symfony\Component\Console\Input\InputOption;
-
-class MigrateCommand extends \Illuminate\Database\Console\Migrations\MigrateCommand
-{
-    use DispatchesJobs;
-
-    protected $migrator;
-
-    protected $signature = 'migrate {--database= : The database connection to use}
-                {--force : Force the operation to run when in production}
-                {--path=* : The path(s) to the migrations files to be executed}
-                {--realpath : Indicate any provided migration file paths are pre-resolved absolute paths}
-                {--schema-path= : The path to a schema dump file}
-                {--pretend : Dump the SQL queries that would be run}
-                {--seed : Indicates if the seed task should be re-run}
-                {--seeder= : The class name of the root seeder}
-                {--step : Force the migrations to be run so they can be rolled back individually}
-                {--graceful : Return a successful exit code even if an error occurs}
-                {--addon= : The addon to migrate}
-                {--streams : Flag all streams core/application for migration}
-                {--all-addons : Flag all addons for migration}';
-
-    public function handle()
-    {
-        if ($this->input->getOption('streams')) {
-            return dispatch_sync(new MigrateStreams($this));
-        }
-
-        if ($this->input->getOption('all-addons')) {
-            return dispatch_sync(new MigrateAllAddons($this));
-        }
-
-        dispatch_sync(
-            new ConfigureMigrator(
-                $this,
-                $this->input,
-                $this->migrator
-            )
-        );
-
-        return parent::handle();
-    }
-
-    protected function getOptions()
-    {
-        return array_merge(
-            parent::getOptions(),
-            [
-                ['addon', null, InputOption::VALUE_OPTIONAL, 'The addon to migrate.'],
-                ['streams', null, InputOption::VALUE_NONE, 'Flag all streams core/application for migration.'],
-                ['all-addons', null, InputOption::VALUE_NONE, 'Flag all addons for migration.'],
-            ]
-        );
-    }
-}
-PHP;
 
 foreach ($targets as $target) {
     if (!is_dir($target)) {
@@ -96,6 +30,11 @@ foreach ($targets as $target) {
         }
 
         $path = $file->getPathname();
+
+        // Streams compatibility changes are maintained in the local package.
+        if (str_starts_with($path, $root . '/vendor/anomaly/streams-platform/')) {
+            continue;
+        }
         $contents = file_get_contents($path);
 
         if ($contents === false) {
@@ -116,9 +55,33 @@ foreach ($targets as $target) {
     }
 }
 
-if (is_file($migrateCommandPath) && file_put_contents($migrateCommandPath, $migrateCommandContents) === false) {
-    fwrite(STDERR, "Failed to write {$migrateCommandPath}\n");
-    exit(1);
+$helperPluginPath = $root . '/vendor/anomaly/helper-plugin/src/HelperPlugin.php';
+
+if (is_file($helperPluginPath)) {
+    $contents = file_get_contents($helperPluginPath);
+
+    if ($contents === false) {
+        fwrite(STDERR, "Failed to read {$helperPluginPath}\n");
+        exit(1);
+    }
+
+    // Twig can request functions repeatedly. Keep the configured options intact.
+    $methodStart = "public function getFunctions()\n    {";
+    if (str_contains($contents, $methodStart)
+        && str_contains($contents, 'array_walk(')
+        && str_contains($contents, 'return $this->functions;')) {
+        $updated = str_replace('$this->functions', '$functions', $contents);
+        $updated = str_replace(
+            $methodStart,
+            "public function getFunctions()\n    {\n        \$functions = \$this->functions;\n",
+            $updated
+        );
+
+        if (file_put_contents($helperPluginPath, $updated) === false) {
+            fwrite(STDERR, "Failed to write {$helperPluginPath}\n");
+            exit(1);
+        }
+    }
 }
 
 echo "Applied legacy Anomaly compatibility patches.\n";

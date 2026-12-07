@@ -1,0 +1,167 @@
+{% extends layout('forum') %}
+
+{% block content %}
+    <div class="page-content forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+
+            <div class="cell medium-9">
+                {% include "anomaly.module.forum::partials/header" %}
+
+                <div class="panel {% if discussion.flagged %}panel-danger{% endif %}">
+                    <div class="float-right">
+                        <a href="{{ discussion.created_by.route('view') }}">
+                            {{ img(discussion.created_by.gravatar({'d': 'mm'})).class('media-object img-circle').width(64)|raw }}
+                        </a>
+                    </div>
+
+                    <h2>
+                        {% if discussion.locked.is_true %}
+                            <i class="fa fa-lock text-danger"></i>
+                        {% endif %}
+                        {{ discussion.title }}
+                    </h2>
+
+                    <h4 class="media-heading">{{ discussion.created_by.username }}
+                        - {{ carbon(discussion.created_at).diffForHumans() }}</h4>
+
+                    {{ discussion.content|markdown|str_purify|mentions_linkify|str_linkify|raw }}
+
+                    {% if user() %}
+                        <div class="btn-group float-left">
+                            <button class="button btn-{{ discussion.participation.isFollowing() ? 'success' : 'default' }}" type="button" data-toggle="follow-dropdown">
+                                {% if discussion.participation.isFollowing() %}
+                                    Following
+                                {% else %}
+                                    Follow
+                                {% endif %}
+                            </button>
+                            <div class="dropdown-pane" id="follow-dropdown" data-dropdown data-auto-focus="false">
+                                <ul class="list-group">
+                                    <li class="list-group-item {{ discussion.participation.isFollowing() ? 'active' }}">
+                                        <a href="{{ discussion.route('follow') }}">
+                                            <i class="fa fa-star"></i> Following
+                                        </a>
+                                    </li>
+                                    <li class="list-group-item {{ discussion.participation.isNotFollowing() ? 'active' }}">
+                                        <a href="{{ discussion.route('unfollow') }}">
+                                            <i class="fa fa-star-o"></i> Not Following
+                                        </a>
+                                    </li>
+                                    <li class="list-group-item {{ discussion.participation.isIgnoring() ? 'active' }}">
+                                        <a href="{{ discussion.route('ignore') }}">
+                                            <i class="fa fa-eye-slash"></i> Ignoring
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    {% endif %}
+
+                    <div class="btn-group float-left">
+                        <button class="button btn-{{ discussion.participation.isFollowing() ? 'success' : 'default' }}" type="button" data-toggle="actions-dropdown">
+                            Actions
+                        </button>
+                        <div class="dropdown-pane" id="actions-dropdown" data-dropdown data-auto-focus="false">
+                            <ul class="list-group">
+                                {% if user().id == discussion.created_by_id %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('edit') }}">
+                                            <i class="fa fa-pencil"></i> Edit
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% if user().hasPermission('anomaly.module.forum::flags.write') and not discussion.flagged %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('flag') }}" class="text-danger"
+                                           title="Flag this discussion">
+                                            <i class="fa fa-flag"></i> Flag
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% if discussion.locked.is_false and user().hasPermission('anomaly.module.forum::discussions.lock') %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('lock') }}" class="text-info" title="Lock this discussion">
+                                            <i class="fa fa-lock"></i> Lock
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% if discussion.locked.is_true and user().hasPermission('anomaly.module.forum::discussions.lock') %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('unlock') }}" class="text-info"
+                                           title="Unlock this discussion">
+                                            <i class="fa fa-unlock"></i> Unlock
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% if discussion.pinned.is_false and user().hasPermission('anomaly.module.forum::discussions.pin') %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('pin') }}" class="text-success"
+                                           title="Pin this discussion">
+                                            <i class="fa fa-thumb-tack"></i> Pin
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% if discussion.pinned.is_true and user().hasPermission('anomaly.module.forum::discussions.pin') %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('unpin') }}" class="text-success"
+                                           title="Unpin this discussion">
+                                            <i class="fa fa-thumb-tack"></i> Unpin
+                                        </a>
+                                    </li>
+                                {% endif %}
+                                {% if discussion.flagged and user().hasPermission('anomaly.module.forum::flags.delete') %}
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('delete') }}" class="btn btn-xs btn-danger">
+                                            <i class="fa fa-trash"></i> Delete
+                                        </a>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <a href="{{ discussion.route('unflag') }}" class="btn btn-xs btn-success">
+                                            <i class="fa fa-check-circle-o"></i> Unflag
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+
+                {% if discussion.isAnswered() %}
+                    {% include "anomaly.module.forum::partials/answer" %}
+                {% endif %}
+
+
+                {% set comments = discussion.comments().paginate() %}
+
+                {% include "anomaly.module.forum::partials/comments" with {"discussion": discussion, "comments": comments} %}
+
+                {{ comments.render|raw }}
+
+
+                {% if user().id and discussion.locked.is_false and user().hasPermission('anomaly.module.forum::comments.write') %}
+                    {{ form('forms::forum.comments').setDiscussion(discussion.getObject()).get()|raw }}
+                {% endif %}
+
+                {% if discussion.locked.is_true %}
+                    <p class="text-danger">This discussion is locked.</p>
+                {% endif %}
+
+            </div>
+
+            <div class="cell medium-3">
+
+                {% include "anomaly.module.forum::partials/sidebar" %}
+
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

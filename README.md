@@ -1,12 +1,13 @@
 # PyroCMS
 
-This repository is a PyroCMS / Streams Platform application updated to support Laravel 12 and Passport-based headless API authentication.
+This repository is a PyroCMS / Streams Platform application with Laravel 13 and Passport-based headless API authentication.
 
 ## What Is Different
 
 This version changes a few important pieces:
 
-- The underlying package set has been moved forward to the Laravel 12-compatible Streams Platform and addon versions.
+- The application uses the Laravel 13 compatibility fork of Streams Platform from `transformable-backend`.
+- The public frontend uses the Foundation theme from `transformable-backend`.
 - API authentication now uses Laravel Passport instead of the older simple token guard.
 - Headless auth routes are included at `/api/register`, `/api/login`, `/api/logout`, and `/api/user`.
 - `/api/login` issues bearer tokens by making an internal request to `/oauth/token`.
@@ -17,10 +18,39 @@ This version changes a few important pieces:
 
 ## Requirements
 
-- PHP 8.4+
+- PHP 8.3+ (the Docker image uses PHP 8.4)
 - Composer
 - MySQL
 - Redis recommended for normal runtime usage
+
+## Frontend Theme
+
+The Foundation theme lives in `addons/shared/threetwentynine/foundation-theme`.
+The default public theme is `threetwentynine.theme.foundation`.
+Set `STANDARD_THEME` to select another installed theme.
+
+The theme loads Foundation 6.9.0, jQuery 4.1.0, and what-input 6.0.2 from Cloudflare cdnjs.
+The CDN tags use pinned versions and integrity hashes.
+Font Awesome 7.3.1 uses cdnjs with its compatibility stylesheet for existing icon names.
+Work Sans loads from Google Fonts.
+Streams Platform publishes the custom theme CSS, initialization script, and referenced images.
+The theme does not require an npm build.
+
+The public layouts use the enabled Variables and Navigation modules.
+Configure the `main` navigation menu and these optional variables in the CMS:
+
+- `header.title` and `header.slogan`
+- `global.organization`
+- `global.google_site_verification`.
+
+The application name supplies the default title and organization when these variables are empty.
+Page content and navigation records remain in the CMS database.
+
+Run the frontend and Laravel compatibility tests:
+
+```bash
+php -d memory_limit=512M bin/phpunit --testsuite Compatibility,Frontend --no-coverage
+```
 
 ## Install
 
@@ -79,6 +109,17 @@ php artisan optimize:clear
 ```
 
 ## Upgrade Notes
+
+Streams Platform lives in `packages/streams-platform`, and Composer installs it through a local path repository.
+The local package includes fixes for Laravel 13 model boot, addon lookup, and migration options.
+Keep this directory in deployments and Docker builds.
+Composer resolves dependencies for PHP 8.3 so installations also support the PHP 8.4 Docker image.
+
+Run the Laravel 13 compatibility tests after dependency changes:
+
+```bash
+php -d memory_limit=512M bin/phpunit --testsuite Compatibility --no-coverage
+```
 
 If you are updating an existing older install instead of starting fresh:
 
@@ -220,6 +261,9 @@ The default production compose file already persists:
 - `/var/www/html/addons`
 - `/var/www/html/storage`
 - `/var/www/html/bootstrap/cache`
+
+The Docker entrypoint copies the bundled Foundation theme into an existing addon volume when the theme directory is absent.
+It preserves existing theme directories, including local changes.
 
 If you want host bind mounts instead of Docker-managed named volumes, uncomment the example mount lines in [docker-compose.yml](/Users/nicks/Projects/pyrocms/docker-compose.yml) and point each source path at the host directory you want to share.
 

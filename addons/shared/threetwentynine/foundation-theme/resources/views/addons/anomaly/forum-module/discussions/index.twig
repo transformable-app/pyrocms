@@ -1,0 +1,45 @@
+{% extends layout('forum') %}
+
+{% block content %}
+    <div  class="page-content forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+
+            <div class="cell medium-9">
+                <h2>International Benchrest Shooters Forum</h2>
+
+                {% if request_get('q') %}
+                    {% set discussions = entries('forum', 'discussions').search(request_get('q')).paginate() %}
+                {% else %}
+                    {% set discussions = entries('forum', 'discussions').orderBy('pinned', 'DESC').orderBy('created_at', 'DESC').paginate() %}
+                {% endif %}
+
+                {% if discussions.count() %}
+                    {% include "anomaly.module.forum::partials/discussions" with {"discussions": discussions} %}
+                {% else %}
+                    <div class="alert alert-info">
+                        <p>No results.</p>
+                    </div>
+                {% endif %}
+
+                {{ discussions.render|raw }}
+
+                <form style="min-width: 250px;">
+                    <input type="text" name="q" class="form-control" value="{{ request_get('q') }}"
+                           placeholder="Search Discussions" style="border: none; width: 200px; display: inline-block;">
+                    <input type="submit" class="button" value="S" style="margin-top: 14px;" title="Click to Search or hit Enter key" />
+                </form>
+
+                <br>
+                <br>
+            </div>
+
+            <div class="cell medium-3">
+
+                {% include "anomaly.module.forum::partials/sidebar" %}
+
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

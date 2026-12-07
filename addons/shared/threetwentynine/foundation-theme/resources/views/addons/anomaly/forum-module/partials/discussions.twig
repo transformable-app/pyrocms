@@ -1,0 +1,60 @@
+<div class="list-group">
+    {% for discussion in discussions %}
+
+        <div class="list-group-item">
+            <a href="{{ discussion.route('view') }}">
+
+                <div class="float-right">
+                {{ discussion.created_by.gravatar({'d': 'mm'}).width(50)|raw }}
+                </div>
+
+                {% if discussion.pinned.is_true %}
+                    <i class="fa fa-thumb-tack text-info"></i>
+                {% endif %}
+
+                {% if discussion.locked.is_true %}
+                    <i class="fa fa-lock text-danger"></i>
+                {% endif %}
+
+                <h3>
+                    {{ str_truncate(discussion.title, 65) }}
+                </h3>
+
+                <div class="list-group-item-heading">
+                    <ul class="list-inline">
+                        <li>
+                            {{ discussion.channel.name }}
+                        </li>
+
+                        <li>
+                            {{ discussion.comments().count() }} comments
+                        </li>
+
+                        {% if discussion.answer_id %}
+                            <li>
+                                <i class="fa fa-check"></i>
+                                Answered
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </div>
+
+                <p>
+
+                    {% set last = discussion.last_comment %}
+
+                    {% if last %}
+                        Updated <strong>{{ carbon(last.created_at).diffForHumans() }}</strong> by <strong>{{ last.user.username }}</strong>
+                    {% else %}
+                        Created <strong>{{ carbon(discussion.created_at).diffForHumans() }}</strong> by <strong>{{ user(discussion.created_by).username }}</strong>
+                    {% endif %}
+
+                </p>
+
+                <div class="clearfix"></div>
+            </a>
+        </div>
+
+    {% endfor %}
+</div>

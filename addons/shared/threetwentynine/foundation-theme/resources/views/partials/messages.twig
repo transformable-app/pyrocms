@@ -1,0 +1,28 @@
+{% if message_exists('success') %}
+    <div class="callout success">
+        {% for message in message_pull('success') %}
+            {{ trans(message)|markdown }}
+        {% endfor %}
+    </div>
+{% endif %}
+{% if message_exists('info') %}
+    <div class="callout primary">
+        {% for message in message_pull('info') %}
+            {{ trans(message)|markdown }}
+        {% endfor %}
+    </div>
+{% endif %}
+{% if message_exists('warning') %}
+    <div class="callout warning">
+        {% for message in message_pull('warning') %}
+            {{ trans(message)|markdown }}
+        {% endfor %}
+    </div>
+{% endif %}
+{% if message_exists('error') %}
+    <div class="callout alert">
+        {% for message in message_pull('error') %}
+            {{ trans(message)|markdown }}
+        {% endfor %}
+    </div>
+{% endif %}

@@ -1,0 +1,7 @@
+<footer>
+    {{ variable('header','title') ?: config('app.name') }}
+    <span>{{ variable('header','slogan') }}</span>
+    <div class="copyrights">
+        ©{{ "now"|date("Y") }} {{ variable('global','organization') ?: config('app.name') }}.
+    </div>
+</footer>

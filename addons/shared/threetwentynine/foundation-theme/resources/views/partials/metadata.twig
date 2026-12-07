@@ -1,0 +1,22 @@
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="3twenty9 Design, LLC.">
+<meta name="description" content="{{ template.meta_description }}">
+<meta name="keywords" content="{% for keyword in template.meta_keywords %}{{ keyword }},{% endfor %}">
+
+{% set site_verification = variable('global','google_site_verification') %}
+{% if site_verification %}
+    <meta name="google-site-verification" content="{{ site_verification }}" />
+{% endif %}
+
+{{ constants() }}
+
+<title>{{ template.meta_title ?: config('app.name') }}</title>
+
+{% include "theme::partials/styles" %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS"
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/v4-shims.min.css"
+      integrity="sha384-BOBgwI2GEcZ4l/UA/+WOVnLChe2S4c7UhUCtdmX1m0v7Wdyk0S/tDoJOBci2ywvl"
+      crossorigin="anonymous" referrerpolicy="no-referrer">

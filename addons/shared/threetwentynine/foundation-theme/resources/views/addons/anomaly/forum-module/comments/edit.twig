@@ -1,0 +1,14 @@
+{% extends layout('forum') %}
+
+{% block content %}
+
+    {% include "anomaly.module.forum::partials/header" %}
+
+    <div class="forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="cell medium-12">
+                {{ form('forms::forum.comments').redirect(comment.discussion.route('view')).entry(comment.id)|raw }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

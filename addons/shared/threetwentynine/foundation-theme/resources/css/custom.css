@@ -1,0 +1,533 @@
+@charset "UTF-8";
+/* Foundation theme overrides. */
+
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+
+body {
+  font-family: 'Work Sans', sans-serif;
+}
+
+p {
+  font-family: 'Work Sans', sans-serif;
+  margin-bottom: 15px;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 800;
+  font-family: 'Work Sans', sans-serif;
+}
+
+h4 {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #d8ab4c;
+  padding: 5px 12px;
+  display: inline-block;
+  line-height: 1em;
+}
+
+.content h2 {
+  color: #d8ab4c;
+  margin: 0px 0px 30px;
+  font-weight: 600;
+}
+
+ul li {
+  line-height: 1.25em;
+  margin-bottom: 10px;
+}
+
+.button, .button.disabled, .button[disabled], .button.disabled:hover, .button[disabled]:hover, .button.disabled:focus, .button[disabled]:focus {
+  background-color: #d8ab4c;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.button:hover, .button:focus {
+  background-color: #bd943c;
+  color: #fefefe;
+}
+
+.no-js [data-responsive-toggle]{
+  display:none;
+}
+
+header {
+  background-color: #222222;
+  padding: 40px 0;
+  color: #efefef;
+}
+
+header a:hover {
+  color: #bd943c;
+}
+
+a {
+  color: #d8ab4c;
+  transition: all ease-in-out .2s;
+}
+
+a:hover {
+  color: #111111;
+}
+
+a.brand {
+  color: #efefef;
+  text-transform: uppercase;
+  line-height: 1em;
+  display: inline-block;
+}
+
+a.brand span {
+  color: #d8ab4c;
+  font-size: .8em;
+  display: block;
+  letter-spacing: 1px;
+  line-height: 1em;
+}
+
+.top-bar, .top-bar ul {
+  background-color: transparent;
+  padding: 0;
+}
+
+.accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle) > a::after {
+  border-color: #d8ab4c transparent transparent;
+}
+
+.dropdown.menu.medium-horizontal > li.opens-right > .is-dropdown-submenu {
+  background: #efefef;
+  margin-top: 20px;
+  text-align: left;
+}
+
+ul.submenu a {
+  color: #222;
+  text-align: left;
+}
+
+ul.submenu a:hover {
+  color: #888;
+}
+
+.dropdown.menu > li {
+  padding: 0 1rem;
+}
+
+.dropdown.menu > li > a {
+  padding: 0 0 5px 0;
+}
+
+.top-bar a {
+  color: #d8ab4c;
+  text-align: right;
+}
+
+.top-bar a:hover {
+  color: #efefef;
+  border-bottom: solid 2px #d8ab4c;
+}
+
+.top-bar a.active {
+  color: #efefef;
+  border-bottom: solid 2px #d8ab4c;
+}
+
+.top-bar .submenu a:hover {
+  border-bottom: 0px transparent !important;
+}
+
+
+.dropdown.menu > li.is-active > a {
+  color: #d8ab4c;
+  border-bottom: solid 2px transparent;
+}
+
+.dropdown.menu > li.is-active > a:hover {
+  border-bottom: 0px transparent !important;
+}
+
+.top-bar {
+  display: inline-block;
+  float: right;
+}
+
+.dropdown.menu.medium-horizontal > li.is-dropdown-submenu-parent > a::after {
+  border-color: #d8ab4c transparent transparent;
+}
+
+.intro {
+  background-image: url('{{ asset_path("theme::img/rainbow.jpg") }}');
+  background-size: cover;
+  padding: 100px 0;
+}
+
+.intro-content {
+  background-color: #efefef;
+  max-width: 700px;
+  display: block;
+  margin: 0 auto;
+  padding: 20px;
+  display: block;
+  font-size: .8em;
+  text-align: center;
+}
+
+.intro-inner {
+  padding: 30px 50px;
+  border: solid 3px #d8ab4c;
+}
+
+.intro-content h1 {
+  line-height: 1em;
+  font-size: 3em;
+}
+
+.intro-content h2 {
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1.25em;
+  margin: 10px 0 0;
+}
+
+
+.email-updates, .profile-header {
+  background-image: url('{{ asset_path("theme::img/stars-bg.jpg") }}');
+  background-size: cover;
+  padding: 15px 0;
+}
+
+.email-updates h3, .profile-header h3 {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.525em;
+  margin: 0;
+  line-height: 1.625em;
+}
+
+.subscription-form input {
+  width: 70%;
+  display: inline-block;
+  float: left;
+  margin: 0;
+}
+
+.subscription-form button {
+  width: 30%;
+  margin: 0;
+  border-bottom: 0px;
+}
+.subscription-form .captcha-field_type label,
+.subscription-form .email-field_type label {
+  display: none;
+}
+
+.card {
+  border: none;
+}
+
+.callout {
+  margin-bottom: 0px;
+}
+
+.grecaptcha-badge {
+  visibility: collapse !important;
+}
+
+.button-wrapper {
+  padding: 5px 10px 6px;
+  background: #d8ab4c;
+  display: inline-block;
+  border-radius: 2px;
+  float: right;
+}
+
+.button-wrapper:hover {
+  background-color: #bd943c;
+}
+
+.menu-icon:hover::after {
+  background: #222222;
+  -webkit-box-shadow: 0 7px 0 #222222, 0 14px 0 #222222;
+  box-shadow: 0 7px 0 #222222, 0 14px 0 #222222;
+}
+
+.home-intro, .statistics, .content {
+  padding: 75px 0;
+}
+
+.home-intro p.lead {
+  border-top: solid 4px #d8ab4c;
+  padding-top: 20px;
+  font-size: 1.325em;
+  margin-right: 50px;
+}
+
+.home-intro p {
+  margin: 0;
+}
+
+.quote {
+  background-size: cover;
+  padding: 100px 0;
+}
+
+.quote.profile {
+  padding: 150px 0;
+}
+
+.quote.profile p {
+  color: #fff;
+  font-size: 1.5em;
+  text-align: center;
+  max-width: 600px;
+  display: block;
+  margin: 0 auto;
+}
+
+.quote h3 {
+  font-weight: 600;
+  line-height: 1em;
+}
+
+.quote h3 span {
+  display: block;
+  font-size: .6em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quote-content {
+  background-color: rgba(239,239,239,.8);
+  padding: 20px;
+}
+
+.quote-inner {
+  border: solid 2px #d8ab4c;
+  padding: 20px;
+}
+
+.statistics h2 {
+  font-weight: 600;
+  color: #d8ab4c;
+}
+
+.statistics li {
+  color: #d8ab4c;
+}
+
+.statistics li span {
+  color: #222;
+}
+
+footer {
+  background-color: #222222;
+  padding: 75px 0 0;
+  text-align: center;
+  color: #efefef;
+  text-transform: uppercase;
+  font-size: 1.25em;
+  line-height: 1.25em;
+}
+
+footer span {
+  display: block;
+  font-size: .8em;
+  color: #d8ab4c;
+  letter-spacing: 2px;
+}
+
+footer .copyrights {
+  margin-top: 50px;
+  background-color: #5f5f5f;
+  padding: 10px 0;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: .65em;
+  font-weight: 600;
+  line-height: 1em;
+}
+
+.profile-picture {
+  max-width: 220px;
+  float: right;
+  margin: -90px 0;
+  border: solid 10px #fff;
+  border-radius: 500px;
+}
+
+.profile-subheader {
+  padding: 10px 0;
+  background-color: #ccc;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: .8em;
+}
+
+.sidebar p {
+  margin-bottom: 25px;
+}
+
+.pagination {
+  text-align: center;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.pagination a {
+  display: inline-block;
+  color: #d8ab4c;
+}
+
+.pagination a:hover {
+  background-color: transparent;
+  color: #222;
+}
+
+.pagination .divider {
+  margin: 0 10px;
+}
+
+.email-updates.subpage {
+  background-color: #efefef;
+  background-image: none;
+}
+
+.email-updates.subpage h3 {
+  color: #d8ab4c;
+}
+
+.profile-archive .profile-picture {
+  max-width: 175px;
+  float: none;
+  margin: 0;
+  border: 0px transparent;
+  border-radius: 500px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.profile-archive {
+  text-align: center;
+}
+
+.profile-archive h3 {
+  font-size: 1.325em;
+}
+
+.profile-archive h3 span {
+  display: block;
+  font-size: .8em;
+  font-weight: 500;
+}
+
+/* Small only */
+@media screen and (max-width: 39.9375em) {
+
+  .grid-container {
+    padding-right: 5% !important;
+    padding-left: 5% !important;
+  }
+
+  .top-bar {
+    width: 100%;
+  }
+
+  .medium-7.cell {
+    float: right;
+  }
+
+  ul.menu li {
+    border-bottom: solid 2px #131212;
+  }
+
+  ul.submenu li {
+    border-bottom: 0px transparent;
+  }
+
+  .intro-content {
+    margin: 0 30px;
+  }
+
+  .intro-inner {
+    padding: 30px;
+  }
+
+  .quote h3 {
+    font-size: 1.625em;
+  }
+
+  .intro-content h1 {
+    font-size: 2em;
+  }
+
+  .intro-content h2 {
+    font-size: 1.25em;
+  }
+
+  .top-bar a {
+    text-align: center;
+  }
+
+  ul.submenu a {
+    color: #d8ab4c;
+    text-align: center;
+    padding: 5px 0 !important;
+    margin: 0;
+    font-size: .85em;
+  }
+
+  .accordion-menu .nested.is-accordion-submenu {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  header li {
+    margin-bottom: 0;
+  }
+
+  .subscription-form button {
+    width: 40%;
+    letter-spacing: 0px;
+  }
+
+  .subscription-form input {
+    width: 60%;
+  }
+
+  .home-intro p.lead {
+    margin-bottom: 20px;
+  }
+
+  footer .copyrights {
+    line-height: 1.25em;
+  }
+
+  .profile-picture {
+    max-width: 135px;
+    border: solid 5px #fff;
+  }
+}
+
+
+
+/* Medium only */
+@media screen and (min-width: 40em) and (max-width: 63.9375em) {
+
+  .profile-picture {
+    max-width: 180px;
+    margin: -70px 0;
+  }
+
+}

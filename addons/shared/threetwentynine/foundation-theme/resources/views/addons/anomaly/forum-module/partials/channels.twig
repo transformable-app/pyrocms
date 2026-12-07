@@ -1,0 +1,7 @@
+<ul class="list-group">
+    {% for channel in channels %}
+        <li class="list-group-item">
+            <a href="{{ channel.route('view') }}">{{ channel.name }}</a>
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,82 @@
+<h3>Discussion</h3>
+
+{% for comment in comments %}
+    <div class="panel comments-container {% if comment.flagged %}panel-danger{% endif %} {% if discussion.answer_id == comment.id %}panel-success{% endif %}"
+         id="comment-{{ comment.id }}">
+
+        <div class="float-right">
+            <a href="{{ comment.created_by.route('view') }}">
+                {{ comment.created_by.gravatar({'d': 'mm'}).class('media-object img-circle').width(64)|raw }}
+            </a>
+        </div>
+
+        <h4 class="media-heading">{{ comment.created_by.username }}
+                        - {{ carbon(comment.created_at).diffForHumans() }}</h4>
+
+        {{ comment.content|markdown|str_purify|mentions_linkify|str_linkify|raw }}
+
+        <div class="clearfix"></div>
+
+            <div class="btn-group float-left">
+                <button class="button" type="button" data-toggle="comments-dropdown-{{ comment.id }}">
+                    Comment Options
+                </button>
+                <div class="dropdown-pane" id="comments-dropdown-{{ comment.id }}" data-dropdown data-auto-focus="false">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="#comment-{{ comment.id }}">
+                                <i class="fa fa-link"></i> Permalink
+                            </a>
+                        </li>
+                        {% if user().id == comment.created_by_id %}
+                            <li class="list-group-item">
+                                <a href="{{ comment.route('edit') }}" class="text-success">
+                                    <i class="fa fa-pencil"></i> Edit
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% if user().hasPermission('anomaly.module.forum::flags.write') and not comment.flagged %}
+                            <li class="list-group-item">
+                                <a href="{{ comment.route('flag') }}" class="text-danger">
+                                    <i class="fa fa-flag"></i> Flag
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% if user().id == discussion.created_by_id %}
+                            {% if not discussion.answer_id %}
+                                <li class="list-group-item">
+                                    <a href="{{ comment.route('answer') }}">
+                                        Best Answer
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            {% if discussion.answer_id and discussion.answer_id != comment.id %}
+                                <li class="list-group-item">
+                                    <a href="{{ comment.route('answer') }}">
+                                        Best Answer
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if user().hasPermission('anomaly.module.forum::flags.delete') and comment.flagged %}
+                            <li class="list-group-item">
+                                <a href="{{ comment.route('delete') }}">
+                                    <i class="fa fa-trash"></i> Delete
+                                </a>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="{{ comment.route('unflag') }}">
+                                    <i class="fa fa-check-circle-o"></i> Unflag
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="clearfix"></div>
+    </div>
+{% endfor %}

@@ -1,0 +1,14 @@
+{% extends layout('forum') %}
+
+{% block content %}
+    <div  class="page-content forum-container grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="cell medium-12">
+                <h2>Create a Forum Post</h2>
+                <p>IBS will be notified of your post. Other members can also comment.<br>
+                    <small>IBS moderates this forum, please keep all discussion IBS related.</small></p>
+                {{ form('forms::forum.discussions')|raw }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

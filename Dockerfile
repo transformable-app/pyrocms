@@ -72,10 +72,11 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY . .
 COPY --from=composer_deps /var/www/html/vendor ./vendor
+COPY addons/shared/threetwentynine/foundation-theme /usr/local/share/pyrocms/foundation-theme
 COPY --from=frontend_assets /app/public/css ./public/css
 COPY --from=frontend_assets /app/public/js ./public/js
 COPY --from=frontend_assets /app/public/mix-manifest.json ./public/mix-manifest.json
 
-RUN chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/storage
+RUN chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/public/app /var/www/html/storage
 
 CMD ["apache2-foreground"]

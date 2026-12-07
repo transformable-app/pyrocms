@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="bootstrap/autoload.php"
-         convertWarningsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertErrorsToExceptions="true"
-         backupStaticAttributes="false"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="bootstrap/autoload.php"
+         backupStaticProperties="false"
          processIsolation="false"
          backupGlobals="false"
          stopOnFailure="true"
          colors="true">
 
     <testsuites>
+        <testsuite name="Compatibility">
+            <file>./tests/Laravel13CompatibilityTest.php</file>
+        </testsuite>
+        <testsuite name="Frontend">
+            <file>./tests/FoundationThemeTest.php</file>
+        </testsuite>
         <testsuite name="Streams">
-            <directory suffix="Test.php">./vendor/anomaly/streams-platform/</directory>
+            <directory suffix="Test.php">./vendor/anomaly/streams-platform/tests</directory>
         </testsuite>
         <testsuite name="Application">
             <directory suffix="Test.php">./addons/*/*/*/tests</directory>
@@ -21,18 +26,17 @@
         </testsuite>
     </testsuites>
 
-    <filter>
-        <whitelist>
+    <source>
+        <include>
             <directory suffix=".php">./vendor/anomaly/streams-platform/src/</directory>
-            <exclude>
-                <directory suffix=".php">./app/</directory>
-            </exclude>
-        </whitelist>
-    </filter>
+        </include>
+    </source>
 
-    <logging>
-        <log type="coverage-html" target="./coverage"/>
-    </logging>
+    <coverage>
+        <report>
+            <html outputDirectory="./coverage"/>
+        </report>
+    </coverage>
 
     <php>
         <server name="HTTP_HOST" value="http://localhost"/>

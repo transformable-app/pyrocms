@@ -1,0 +1,28 @@
+{
+    "name": "threetwentynine/foundation-theme",
+    "type": "streams-addon",
+    "description": "Foundation for PyroCMS by 3twenty9.com",
+    "keywords": [
+        "theme",
+        "streams theme",
+        "theme"
+    ],
+    "homepage": "http://3twenty9.com/",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "3twenty9 Design, LLC.",
+            "email": "support@3twenty9.com",
+            "homepage": "http://3twenty9.com/",
+            "role": "Owner"
+        }
+    ],
+    "support": {
+        "email": "support@3twenty9.com"
+	},
+    "autoload": {
+        "psr-4": {
+            "Threetwentynine\\FoundationTheme\\": "src/"
+        }
+    }
+}

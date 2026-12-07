@@ -1,5 +1,6 @@
 .env
 .coverage
+.phpunit.result.cache
 /bin
 /core
 /build

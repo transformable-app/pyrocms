@@ -1,0 +1,25 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ template.meta_title ?: config('app.name') }}</title>
+    {% include "theme::partials/styles" %}
+</head>
+
+<body>
+    <header>
+        <div class="grid-container">
+            <a href="{{ url('/') }}" class="brand">{{ config('app.name') }}</a>
+        </div>
+    </header>
+
+    <div id="page-content" class="wrapper content-wrapper">
+        {% block content %}{% endblock %}
+
+        <footer>
+            <div class="copyrights">©{{ "now"|date("Y") }} {{ config('app.name') }}.</div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% if (variable('council','member_notice') != '') %}
+    <div class="featured-content grid-container">
+        <div class="grid-x grid-padding-x">
+            <div class="cell large-12 featured">
+                <p>{{ variable('council','member_notice') }}</p>
+            </div>
+        </div>
+    </div>
+{% endif %}
