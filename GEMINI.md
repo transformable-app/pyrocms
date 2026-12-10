@@ -4,7 +4,7 @@ Use Gemini CLI for planning before substantive implementation and for review bef
 
 ## Project guidance
 
-- Read `README.md`, `CONTRIBUTING.md`, and the relevant architecture or feature documentation before making changes.
+- Read `README.md`, `CONTRIBUTING.md`, `docs/en/03.core-concepts/02.architecture.md`, and the relevant feature or addon documentation before making changes.
 - This repository is a PyroCMS / Streams Platform application using Laravel 13 and Passport. The local compatibility package is in `packages/streams-platform`.
 - Preserve unrelated changes and existing behavior. Keep changes within the requested scope.
 - Do not modify generated files unless the task requires it. Preserve Composer scripts, including `scripts/patch_anomaly_dispatch.php`, when installing or updating dependencies.
@@ -16,20 +16,29 @@ Use Gemini CLI for planning before substantive implementation and for review bef
 Before substantive implementation, ask Gemini for a plan:
 
 ```sh
-gemini --approval-mode=plan --prompt 'Plan this task: <task>. Read the project guidance and relevant code. Return affected files, implementation steps, risks, and focused validation. Do not implement changes.'
+gemini --approval-mode=plan --prompt 'Plan this task: <task>. Start with these reference files: <paths>. Read the project guidance and only code directly relevant to this task. Return affected files, implementation steps, risks, and focused validation. Do not implement changes.'
 ```
 
-Replace `<task>` with the actual requirements and constraints. Give Gemini the nearest reference files and expected behavior. Check the plan against the code before implementation and resolve material gaps. Do not launch another Gemini process from inside a Gemini session; within Gemini, use `/plan <task>` instead.
+Replace `<task>` with the actual requirements and constraints, and `<paths>` with the nearest reference files or a note that no existing reference applies. Check the plan against the code before implementation and resolve material gaps. Do not launch another Gemini process from inside a Gemini session; within Gemini, use `/plan <task>` instead.
 
 ## Review
 
-After implementation and focused validation, ask Gemini to review the changes:
+After implementation and focused validation, ask Gemini to review the task's changed files:
 
 ```sh
-gemini --approval-mode=plan --prompt 'Review the current changes. Read git status --short and git diff, and inspect relevant untracked files and surrounding code. Report actionable bugs, regressions, authentication or access-control issues, and missing tests. Include severity, file, line, and reasoning. Do not edit files. State explicitly if there are no findings.'
+gemini --approval-mode=plan --prompt 'Review this task: <task>. Review only these changed files: <paths>. Validation results: <validation>. Read the project guidance and supplied staged and unstaged diffs for those paths. Read listed untracked files directly. Inspect surrounding code or direct callers only to verify a concrete potential issue. Report actionable bugs, regressions, authentication or access-control issues, and missing tests caused by these changes. Include severity, file, line, and reasoning. Do not edit files. State explicitly if there are no findings, and list inspection limits.'
 ```
 
-For committed changes, give Gemini the exact base and head revisions. Check each finding against the code, fix confirmed problems within scope, and repeat focused validation and review after material fixes. Report unresolved findings and validation limits at handoff.
+Include relevant tests and untracked files in `<paths>`, and completed checks and checks not run in `<validation>`. Supply sanitized diffs for the listed paths because plan mode can deny Git inspection. Exclude secrets and unrelated changes. For committed changes, give Gemini the exact base and head revisions and limit the diff to the listed paths. Check each finding against the code, fix confirmed problems within scope, and repeat focused validation and review after material fixes. Report unresolved findings and validation limits at handoff.
+
+## Execution
+
+- Use `--approval-mode=plan` for headless planning and review. Do not use `--yolo` or auto-edit mode.
+- Start Gemini from the repository root so it can read this file and the requested project context. Run application commands from their prescribed application directories.
+- Keep planning and review requests focused on the task. Combine related changes into one review request, and repeat a review only after material fixes, an incomplete review, or an explicit request.
+- Keep credentials outside this repository. Do not include `.env` files, tokens, keys, raw auth settings, credential output, or raw database rows in supplied context.
+- If Gemini cannot run or denies inspection, report the exact blocker and the omitted planning or review step. Do not broaden permissions to bypass plan-mode limits.
+- Wait for process completion and a substantive response before reporting success. Treat Gemini output as advice, not proof that the code is correct.
 
 ## Validation
 
